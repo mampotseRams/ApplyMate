@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trackly • Job Applications</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            APPLYMATE 
+        </div>
+        <div class="nav-actions">
+            <button onclick="toggleDarkMode()" id="themeToggle" class="btn theme-btn">🌙</button>
+            <button onclick="showAddModal()" class="btn btn-primary">
+                <span style="font-size: 1.3rem; line-height: 1;">+</span>
+                Add Application
+            </button>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>My Applications</h1>
+            <input 
+                type="text" 
+                id="searchInput"
+                class="search-bar" 
+                placeholder="🔎 Search by company or role..."
+                onkeyup="if(event.key === 'Enter') filterJobs()">
+        </div>
+
+        <!-- Stats + Progress -->
+        <div class="stats-container">
+            <div class="stats" id="statsContainer"></div>
+            
+            <div class="progress-section">
+                <div class="progress-header">
+                    <span class="progress-label">Interview Success Rate</span>
+                    <span class="progress-value" id="successRate">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="last-updated" id="lastUpdated">Last updated: just now</div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters" id="filters">
+            <button onclick="setFilter('all')" class="filter-btn active" id="filter-all">All</button>
+            <button onclick="setFilter('Applied')" class="filter-btn" id="filter-Applied">Applied</button>
+            <button onclick="setFilter('Interview')" class="filter-btn" id="filter-Interview">Interview</button>
+            <button onclick="setFilter('Rejected')" class="filter-btn" id="filter-Rejected">Rejected</button>
+        </div>
+
+        <!-- Jobs Grid -->
+        <div class="jobs-grid" id="jobsGrid"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">📌</div>
+            <h3>No applications yet</h3>
+            <p>Start tracking your job hunt! Click "Add Application" to get started.</p>
+            <button onclick="showAddModal()" class="btn btn-primary" style="padding: 14px 32px; font-size: 1.1rem;">
+                Add Your First Application
+            </button>
+        </div>
+    </div>
+
+    <!-- Add Job Modal -->
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Application</h2>
+                <button onclick="hideAddModal()" class="close-btn">×</button>
+            </div>
+            
+            <form id="addForm" onsubmit="handleAddJob(event)">
+                <div class="form-group">
+                    <label for="company">Company Name</label>
+                    <input type="text" id="company" required placeholder="e.g. Google">
+                </div>
+                
+                <div class="form-group">
+                    <label for="role">Role / Position</label>
+                    <input type="text" id="role" required placeholder="e.g. Software Engineer">
+                </div>
+                
+                <div class="form-group">
+                    <label for="status">Current Status</label>
+                    <select id="status" required>
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" onclick="hideAddModal()" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="footer">
+        Built with clean code &amp; late-night coffee ☕ • APPLYMATE 
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
